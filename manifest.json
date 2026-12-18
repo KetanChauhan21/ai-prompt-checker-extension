@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Checker – Score and Fix Your AI Prompts",
+  "short_name": "Prompt Checker",
+  "version": "1.0.0",
+  "description": "Checks whether your AI prompt is good, shows what is missing, and rewrites it into a better prompt.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Check my prompt",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://grok.com/*",
+        "https://poe.com/*",
+        "https://chat.mistral.ai/*"
+      ],
+      "js": ["analyzer.js", "ui.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

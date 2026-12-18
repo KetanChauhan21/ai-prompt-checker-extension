@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prompt Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pc popup">
+    <header>
+      <h1>Prompt Checker</h1>
+      <button id="settings" class="pc-btn" title="Settings" aria-label="Settings">Settings</button>
+    </header>
+    <label class="pc-label" for="input">Your prompt</label>
+    <textarea id="input" class="pc-in" placeholder="Paste your AI prompt here…" spellcheck="true"></textarea>
+    <div class="pc-actions">
+      <button id="analyze" class="pc-btn primary">Check prompt</button>
+      <button id="grab" class="pc-btn">Get from chat box</button>
+    </div>
+    <div id="hint" class="pc-status"></div>
+    <div id="result"></div>
+  </div>
+  <script src="analyzer.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
